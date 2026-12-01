@@ -1,19 +1,35 @@
+# name: The display name of this workflow, shown in the "Actions" tab on GitHub.
 name: Print World
 
+# on: Defines the events that trigger this workflow.
 on:
+  # push: Run the workflow whenever code is pushed to the repository.
   push:
+    # branches: Limit the trigger to pushes on specific branches only.
     branches:
+      # main: Only pushes to the "main" branch will start this workflow.
       - main
 
+# jobs: Container for all jobs in the workflow. Jobs run in parallel by default.
 jobs:
-  job1:
+  # build: The unique ID of the build job (used to reference it in the workflow).
+  build:
+    # runs-on: The type of machine (runner) the job runs on; here, the latest Ubuntu Linux VM.
     runs-on: ubuntu-latest
+    # steps: The ordered list of tasks that this job executes.
     steps:
+      # name: A human-readable label for this step, shown in the logs.
       - name: Print Hello World
+        # run: The shell command to execute; here it prints "Hello World" to the log.
         run: echo "Hello World"
 
-  job2:
+  # deploy: The ID of the second job; it runs in parallel with build since there is no "needs".
+  deploy:
+    # runs-on: Runs on its own fresh Ubuntu runner, separate from build.
     runs-on: ubuntu-latest
+    # steps: The list of tasks for this job.
     steps:
+      # name: Label for this step in the logs.
       - name: Welcome Message
+        # run: Shell command that prints the welcome message.
         run: echo "Welcome to GitHub Actions"
